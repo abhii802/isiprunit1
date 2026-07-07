@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cryptography & Information Security Fundamentals</title>
+<style>
+  :root{
+    --navy:#0a2647;
+    --blue-deep:#144272;
+    --blue:#205295;
+    --blue-bright:#2c74b3;
+    --blue-light:#eaf3fb;
+    --blue-pale:#dbeafe;
+    --white:#ffffff;
+    --text:#122238;
+    --muted:#5b7185;
+    --green:#0a7d38;
+    --amber:#8a4b00;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI', Arial, sans-serif;
+    background:var(--white);
+    color:var(--text);
+    line-height:1.7;
+  }
+  a{color:var(--blue-deep);}
+  .hero{
+    background:linear-gradient(135deg, var(--navy), var(--blue-bright));
+    color:var(--white);
+    padding:60px 20px 80px;
+    text-align:center;
+  }
+  .hero .badge{
+    display:inline-block;
+    background:rgba(255,255,255,0.15);
+    border:1px solid rgba(255,255,255,0.4);
+    padding:6px 16px;
+    border-radius:30px;
+    font-size:0.8rem;
+    margin-bottom:18px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+  }
+  .hero h1{font-size:2.3rem;margin-bottom:12px;}
+  .hero p{font-size:1.05rem;max-width:720px;margin:0 auto;color:var(--blue-pale);}
+
+  nav.topnav{
+    background:var(--navy);
+    display:flex;flex-wrap:wrap;justify-content:center;gap:4px;
+    padding:10px;position:sticky;top:0;z-index:200;
+    box-shadow:0 2px 10px rgba(0,0,0,0.2);
+  }
+  nav.topnav a{
+    color:var(--blue-pale);text-decoration:none;padding:7px 12px;border-radius:6px;
+    font-size:0.82rem;font-weight:600;transition:0.2s;white-space:nowrap;
+  }
+  nav.topnav a:hover{background:var(--blue-bright);color:white;}
+
+  .container{max-width:1080px;margin:0 auto;padding:50px 20px;}
+
+  .toc{
+    background:var(--blue-light);
+    border:1px solid var(--blue-pale);
+    border-radius:14px;
+    padding:28px 32px;
+    margin-bottom:60px;
+  }
+  .toc h2{color:var(--navy);margin-bottom:16px;font-size:1.3rem;}
+  .toc ol{padding-left:22px;}
+  .toc > ol > li{margin-bottom:12px;font-weight:700;color:var(--blue-deep);}
+  .toc ol ol{margin-top:6px;font-weight:400;}
+  .toc ol ol li{margin-bottom:5px;color:var(--text);font-size:0.93rem;}
+  .toc a{text-decoration:none;color:inherit;}
+  .toc a:hover{text-decoration:underline;color:var(--blue-bright);}
+
+  section.module{
+    margin-bottom:90px;
+    scroll-margin-top:70px;
+  }
+  .module-header{
+    display:flex;align-items:center;gap:16px;margin-bottom:18px;
+  }
+  .module-number{
+    background:var(--navy);color:white;min-width:52px;height:52px;
+    border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-size:1.4rem;font-weight:800;flex-shrink:0;
+  }
+  .module-header h2{color:var(--navy);font-size:1.7rem;}
+  h3.subhead{
+    color:var(--blue-deep);
+    font-size:1.2rem;
+    margin:30px 0 10px;
+    border-left:5px solid var(--blue-bright);
+    padding-left:12px;
+    scroll-margin-top:70px;
+  }
+  p{margin-bottom:12px;color:var(--text);}
+  .analogy{
+    background:var(--blue-pale);
+    border-left:5px solid var(--blue-bright);
+    padding:14px 18px;
+    border-radius:8px;
+    font-size:0.92rem;
+    color:var(--blue-deep);
+    margin:14px 0;
+  }
+  .analogy strong{color:var(--navy);}
+  ul.simple, ol.simple{padding-left:22px;margin-bottom:14px;}
+  ul.simple li, ol.simple li{margin-bottom:8px;}
+  .diagram-box{
+    background:var(--blue-light);
+    border:1px solid var(--blue-pale);
+    border-radius:14px;
+    padding:22px;
+    margin:22px 0;
+    text-align:center;
+    overflow-x:auto;
+  }
+  .diagram-box .caption{
+    font-size:0.85rem;
+    color:var(--muted);
+    margin-top:10px;
+    font-style:italic;
+  }
+  table.info-table{
+    width:100%;border-collapse:collapse;margin:16px 0;
+    box-shadow:0 3px 12px rgba(20,66,114,0.08);
+    border-radius:10px;overflow:hidden;
+  }
+  table.info-table th{
+    background:var(--blue-deep);color:white;text-align:left;padding:11px 14px;font-size:0.87rem;
+  }
+  table.info-table td{
+    padding:11px 14px;border-bottom:1px solid var(--blue-pale);font-size:0.89rem;
+  }
+  table.info-table tr:nth-child(even) td{background:var(--blue-light);}
+  .formula{
+    background:var(--navy);
+    color:#8ecae6;
+    font-family:'Consolas', monospace;
+    padding:14px 20px;
+    border-radius:10px;
+    margin:14px 0;
+    font-size:0.95rem;
+    overflow-x:auto;
+  }
+  .key-point{
+    background:#e3f8ea;
+    border-left:5px solid var(--green);
+    padding:12px 16px;
+    border-radius:8px;
+    font-size:0.9rem;
+    margin:14px 0;
+    color:#0a5c2b;
+  }
+  .warning-point{
+    background:#fff1dc;
+    border-left:5px solid var(--amber);
+    padding:12px 16px;
+    border-radius:8px;
+    font-size:0.9rem;
+    margin:14px 0;
+    color:var(--amber);
+  }
+  .back-top{
+    display:inline-block;margin-top:24px;font-size:0.82rem;color:var(--blue-bright);text-decoration:none;font-weight:600;
+  }
+  .back-top:hover{text-decoration:underline;}
+  footer{
+    background:var(--navy);color:var(--blue-pale);text-align:center;padding:30px 20px;font-size:0.85rem;
+  }
+  footer strong{color:white;}
+
+  /* SVG styling */
+  svg text{font-family:'Segoe UI', Arial, sans-serif;}
+  .svg-box{fill:var(--white);stroke:var(--blue-bright);stroke-width:2;}
+  .svg-box-dark{fill:var(--blue-deep);stroke:var(--navy);stroke-width:2;}
+  .svg-box-alt{fill:var(--blue-pale);stroke:var(--blue);stroke-width:2;}
+  .svg-label{fill:var(--navy);font-weight:700;font-size:14px;}
+  .svg-label-white{fill:white;font-weight:700;font-size:13px;}
+  .svg-sub{fill:var(--muted);font-size:11px;}
+  .svg-arrow{stroke:var(--blue-deep);stroke-width:2.5;fill:none;marker-end:url(#arrowhead);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="badge">Course Module · Cryptography Deep Dive</span>
+  <h1>🔑 Cryptography & Information Security Fundamentals</h1>
+  <p>Nine core topics explained in plain, simple language — from basic security principles to key exchange protocols — with visual step-by-step diagrams.</p>
+</div>
+
+<nav class="topnav">
+  <a href="#m1">1. Principles & Components</a>
+  <a href="#m2">2. Threats & Cryptosystems</a>
+  <a href="#m3">3. Types of Cryptography</a>
+  <a href="#m4">4. Signatures & DES</a>
+  <a href="#m5">5. Breaking DES & Public Key</a>
+  <a href="#m6">6. RSA & PKI Basics</a>
+  <a href="#m7">7. PGP Architecture</a>
+  <a href="#m8">8. Key Mgmt & Diffie-Hellman</a>
+  <a href="#m9">9. Needham-Schroeder & PKI</a>
+</nav>
+
+<div class="container">
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc" id="top">
+    <h2>📑 Table of Contents</h2>
+    <ol>
+      <li><a href="#m1">Principles of Information Security & Basic Security Components</a>
+        <ol>
+          <li><a href="#m1-1">The Core Security Goals (CIA + AAA)</a></li>
+          <li><a href="#m1-2">Basic Security Components</a></li>
+        </ol>
+      </li>
+      <li><a href="#m2">Information Security Threats & Introduction to Cryptosystem</a>
+        <ol>
+          <li><a href="#m2-1">Common Security Threats</a></li>
+          <li><a href="#m2-2">What Is a Cryptosystem?</a></li>
+        </ol>
+      </li>
+      <li><a href="#m3">Types of Cryptography & Cryptographic Principles</a>
+        <ol>
+          <li><a href="#m3-1">Symmetric, Asymmetric & Hash Functions</a></li>
+          <li><a href="#m3-2">Cryptographic Design Principles</a></li>
+        </ol>
+      </li>
+      <li><a href="#m4">Digital Signatures & Encryption Algorithms (DES)</a>
+        <ol>
+          <li><a href="#m4-1">How Digital Signatures Work</a></li>
+          <li><a href="#m4-2">DES (Data Encryption Standard)</a></li>
+        </ol>
+      </li>
+      <li><a href="#m5">Breaking DES & Introduction to Public-Key Algorithms</a>
+        <ol>
+          <li><a href="#m5-1">Why DES Could Be Broken</a></li>
+          <li><a href="#m5-2">Introduction to Public-Key Cryptography</a></li>
+        </ol>
+      </li>
+      <li><a href="#m6">RSA Algorithm & Public Key Infrastructure Basics</a>
+        <ol>
+          <li><a href="#m6-1">The RSA Algorithm Step-by-Step</a></li>
+          <li><a href="#m6-2">Public Key Infrastructure (PKI) Basics</a></li>
+        </ol>
+      </li>
+      <li><a href="#m7">Pretty Good Privacy (PGP) Architecture</a></li>
+      <li><a href="#m8">Key Management & Diffie-Hellman Key Exchange</a>
+        <ol>
+          <li><a href="#m8-1">Key Management Lifecycle</a></li>
+          <li><a href="#m8-2">Diffie-Hellman Key Exchange</a></li>
+        </ol>
+      </li>
+      <li><a href="#m9">Needham-Schroeder Protocol & PKI Standards</a>
+        <ol>
+          <li><a href="#m9-1">The Needham-Schroeder Protocol</a></li>
+          <li><a href="#m9-2">PKI Standards (X.509 & Beyond)</a></li>
+        </ol>
+      </li>
+    </ol>
+  </div>
+
+  <!-- SVG DEFS (shared arrowhead marker) -->
+  <svg width="0" height="0">
+    <defs>
+      <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+        <polygon points="0 0, 10 4, 0 8" fill="#144272"/>
+      </marker>
+    </defs>
+  </svg>
+
+  <!-- ============ MODULE 1 ============ -->
+  <section class="module" id="m1">
+    <div class="module-header">
+      <div class="module-number">1</div>
+      <h2>Principles of Information Security & Basic Security Components</h2>
+    </div>
+
+    <h3 class="subhead" id="m1-1">1.1 The Core Security Goals (CIA + AAA)</h3>
+    <p>Every security system — no matter how complex — is built to achieve a small set of basic goals. Think of them as the "why" behind every lock, password, and encryption algorithm you will study.</p>
+    <div class="analogy"><strong>Simple analogy:</strong> Imagine your house. You want (1) only your family to enter (Confidentiality), (2) nobody to secretly rearrange your furniture (Integrity), and (3) the door to always open when you need it (Availability). Security in computers works exactly the same way — just applied to data instead of furniture.</div>
+
+    <table class="info-table">
+      <tr><th>Goal</th><th>Meaning</th><th>Real Example</th></tr>
+      <tr><td><strong>Confidentiality</strong></td><td>Only authorized people can view the data</td><td>Encrypting a WhatsApp message so only the receiver can read it</td></tr>
+      <tr><td><strong>Integrity</strong></td><td>Data cannot be changed without detection</td><td>A bank transaction amount cannot be silently modified in transit</td></tr>
+      <tr><td><strong>Availability</strong></td><td>Systems and data are accessible when needed</td><td>A website stays online during high traffic instead of crashing</td></tr>
+      <tr><td><strong>Authentication</strong></td><td>Proving you are who you claim to be</td><td>Entering a password or using fingerprint to unlock your phone</td></tr>
+      <tr><td><strong>Authorization</strong></td><td>Defining what an authenticated user is allowed to do</td><td>A student can view grades but only a teacher can edit them</td></tr>
+      <tr><td><strong>Non-repudiation</strong></td><td>A sender cannot deny having sent a message</td><td>A digitally signed contract cannot be denied later by the signer</td></tr>
+    </table>
+
+    <h3 class="subhead" id="m1-2">1.2 Basic Security Components</h3>
+    <p>These are the "building blocks" — the tools and mechanisms that actually enforce the goals above in real systems.</p>
+    <ul class="simple">
+      <li><strong>Firewall:</strong> A gatekeeper that filters incoming and outgoing network traffic based on rules — like a security guard checking IDs at a gate.</li>
+      <li><strong>Antivirus / Anti-malware:</strong> Software that detects and removes malicious programs.</li>
+      <li><strong>IDS/IPS (Intrusion Detection/Prevention System):</strong> Monitors network traffic for suspicious activity and can automatically block it.</li>
+      <li><strong>Encryption:</strong> Scrambles data so it's unreadable without the correct key.</li>
+      <li><strong>Authentication Systems:</strong> Passwords, OTPs, biometrics, and multi-factor authentication (MFA) that verify identity.</li>
+      <li><strong>Access Control Lists (ACL):</strong> Rules defining which users/systems can access specific resources.</li>
+      <li><strong>Backup Systems:</strong> Ensure availability and recovery in case data is lost or corrupted.</li>
+    </ul>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 760 260" width="100%" style="max-width:760px;">
+        <rect x="20" y="20" class="svg-box-dark" rx="10" width="720" height="45"/>
+        <text x="380" y="48" text-anchor="middle" class="svg-label-white">USER / DATA REQUEST</text>
+
+        <line x1="380" y1="65" x2="380" y2="90" class="svg-arrow"/>
+
+        <rect x="20" y="90" class="svg-box" rx="10" width="220" height="55"/>
+        <text x="130" y="115" text-anchor="middle" class="svg-label">Firewall</text>
+        <text x="130" y="132" text-anchor="middle" class="svg-sub">Filters traffic</text>
+
+        <rect x="270" y="90" class="svg-box" rx="10" width="220" height="55"/>
+        <text x="380" y="115" text-anchor="middle" class="svg-label">IDS / IPS</text>
+        <text x="380" y="132" text-anchor="middle" class="svg-sub">Detects intrusions</text>
+
+        <rect x="520" y="90" class="svg-box" rx="10" width="220" height="55"/>
+        <text x="630" y="115" text-anchor="middle" class="svg-label">Authentication</text>
+        <text x="630" y="132" text-anchor="middle" class="svg-sub">Verifies identity</text>
+
+        <line x1="130" y1="145" x2="380" y2="175" class="svg-arrow"/>
+        <line x1="380" y1="145" x2="380" y2="175" class="svg-arrow"/>
+        <line x1="630" y1="145" x2="380" y2="175" class="svg-arrow"/>
+
+        <rect x="180" y="175" class="svg-box-dark" rx="10" width="400" height="55"/>
+        <text x="380" y="200" text-anchor="middle" class="svg-label-white">Encryption + Access Control</text>
+        <text x="380" y="217" text-anchor="middle" fill="#c9def7" font-size="11">Protects confidentiality &amp; integrity</text>
+
+        <line x1="380" y1="230" x2="380" y2="248" class="svg-arrow"/>
+        <text x="380" y="256" text-anchor="middle" class="svg-label" font-size="12">Protected System / Data</text>
+      </svg>
+      <p class="caption">Fig 1.1 — Layered defense: multiple security components work together, not alone (this is called "Defense in Depth").</p>
+    </div>
+    <a class="back-top" href="#top">↑ Back to Table of Contents</a>
+  </section>
+
+  <!-- ============ MODULE 2 ============ -->
+  <section class="module" id="m2">
+    <div class="module-header">
+      <div class="module-number">2</div>
+      <h2>Information Security Threats & Introduction to Cryptosystem</h2>
+    </div>
+
+    <h3 class="subhead" id="m2-1">2.1 Common Security Threats</h3>
+    <p>A "threat" is anything that can cause harm to data, systems, or people. Here are the ones you'll meet again and again in this field:</p>
+    <table class="info-table">
+      <tr><th>Threat</th><th>In Simple Words</th></tr>
+      <tr><td><strong>Malware</strong></td><td>Malicious software (viruses, worms, trojans, ransomware) designed to damage or exploit systems</td></tr>
+      <tr><td><strong>Phishing</strong></td><td>Fake emails/messages tricking users into revealing passwords or clicking harmful links</td></tr>
+      <tr><td><strong>Man-in-the-Middle (MITM)</strong></td><td>An attacker secretly intercepts communication between two parties</td></tr>
+      <tr><td><strong>Denial of Service (DoS/DDoS)</strong></td><td>Flooding a system with traffic so real users can't access it</td></tr>
+      <tr><td><strong>SQL Injection</strong></td><td>Inserting malicious database commands through an input field (e.g., a login box)</td></tr>
+      <tr><td><strong>Insider Threat</strong></td><td>Harm caused intentionally or accidentally by someone already inside the organization</td></tr>
+      <tr><td><strong>Brute Force Attack</strong></td><td>Trying every possible password/key combination until the correct one is found</td></tr>
+      <tr><td><strong>Social Engineering</strong></td><td>Manipulating people psychologically to bypass technical security</td></tr>
+    </table>
+
+    <h3 class="subhead" id="m2-2">2.2 What Is a Cryptosystem?</h3>
+    <p>A <strong>cryptosystem</strong> is simply the complete package used to protect data through encryption. It has five basic parts:</p>
+    <ol class="simple">
+      <li><strong>Plaintext:</strong> The original readable message (e.g., "HELLO")</li>
+      <li><strong>Encryption Algorithm:</strong> The mathematical process that scrambles the plaintext</li>
+      <li><strong>Key:</strong> A secret value that controls exactly how the scrambling happens</li>
+      <li><strong>Ciphertext:</strong> The scrambled, unreadable output (e.g., "Xk9!qz")</li>
+      <li><strong>Decryption Algorithm:</strong> The reverse process that turns ciphertext back into plaintext using the key</li>
+    </ol>
+    <div class="analogy"><strong>Simple analogy:</strong> Think of a locked box (the algorithm) and a physical key. You put your letter (plaintext) in the box and lock it — it becomes unreadable to anyone without the key (ciphertext). Only someone with the matching key can unlock it and read the letter again (decryption).</div>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 780 200" width="100%" style="max-width:780px;">
+        <rect x="10" y="70" class="svg-box" rx="10" width="140" height="60"/>
+        <text x="80" y="105" text-anchor="middle" class="svg-label">Plaintext</text>
+
+        <line x1="150" y1="100" x2="210" y2="100" class="svg-arrow"/>
+
+        <rect x="210" y="55" class="svg-box-dark" rx="10" width="180" height="90"/>
+        <text x="300" y="90" text-anchor="middle" class="svg-label-white">Encryption</text>
+        <text x="300" y="108" text-anchor="middle" class="svg-label-white">Algorithm</text>
+        <text x="300" y="128" text-anchor="middle" fill="#c9def7" font-size="11">+ Secret Key 🔑</text>
+
+        <line x1="390" y1="100" x2="450" y2="100" class="svg-arrow"/>
+
+        <rect x="450" y="70" class="svg-box-alt" rx="10" width="140" height="60"/>
+        <text x="520" y="105" text-anchor="middle" class="svg-label">Ciphertext</text>
+
+        <line x1="590" y1="100" x2="640" y2="100" class="svg-arrow"/>
+
+        <rect x="640" y="55" class="svg-box-dark" rx="10" width="130" height="90"/>
+        <text x="705" y="90" text-anchor="middle" class="svg-label-white" font-size="12">Decryption</text>
+        <text x="705" y="108" text-anchor="middle" class="svg-label-white" font-size="12">Algorithm</text>
+        <text x="705" y="128" text-anchor="middle" fill="#c9def7" font-size="10">+ Key 🔑</text>
+
+        <path d="M 705 145 C 705 190, 80 190, 80 145" class="svg-arrow" fill="none"/>
+        <text x="390" y="180" text-anchor="middle" class="svg-sub">Recovers original Plaintext</text>
+      </svg>
+      <p class="caption">Fig 2.1 — The basic cryptosystem flow: Plaintext → Encryption → Ciphertext → Decryption → Plaintext.</p>
+    </div>
+    <a class="back-top" href="#top">↑ Back to Table of Contents</a>
+  </section>
+
+  <!-- ============ MODULE 3 ============ -->
+  <section class="module" id="m3">
+    <div class="module-header">
+      <div class="module-number">3</div>
+      <h2>Types of Cryptography & Cryptographic Principles</h2>
+    </div>
+
+    <h3 class="subhead" id="m3-1">3.1 Symmetric, Asymmetric & Hash Functions</h3>
+    <p>There are three broad families of cryptographic techniques. Each solves a different problem.</p>
+    <table class="info-table">
+      <tr><th>Type</th><th>How It Works</th><th>Example Algorithms</th><th>Best Used For</th></tr>
+      <tr><td><strong>Symmetric Key</strong></td><td>Same key used for both encryption and decryption</td><td>DES, 3DES, AES</td><td>Fast bulk data encryption</td></tr>
+      <tr><td><strong>Asymmetric Key</strong></td><td>Different keys — public key encrypts, private key decrypts (or vice versa)</td><td>RSA, ECC, ElGamal</td><td>Secure key exchange, digital signatures</td></tr>
+      <tr><td><strong>Hash Functions</strong></td><td>One-way function that turns data into a fixed-size fingerprint (no key, cannot be reversed)</td><td>MD5, SHA-1, SHA-256</td><td>Integrity checking, password storage</td></tr>
+    </table>
+    <div class="analogy"><strong>Simple analogy:</strong> Symmetric = a single house key that both locks and unlocks the same door. Asymmetric = a mailbox slot (anyone can drop a letter in using the public slot, but only you have the key to open the box and take it out). Hashing = a fingerprint scanner — you can't turn a fingerprint back into a person, but you can check if two fingerprints match.</div>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 780 220" width="100%" style="max-width:780px;">
+        <rect x="20" y="20" class="svg-box-dark" rx="10" width="220" height="170"/>
+        <text x="130" y="50" text-anchor="middle" class="svg-label-white">Symmetric</text>
+        <rect x="45" y="70" class="svg-box-alt" rx="6" width="60" height="40"/>
+        <text x="75" y="94" text-anchor="middle" font-size="20">🔑</text>
+        <line x1="105" y1="90" x2="150" y2="90" class="svg-arrow" stroke="white"/>
+        <rect x="150" y="70" class="svg-box-alt" rx="6" width="60" height="40"/>
+        <text x="180" y="94" text-anchor="middle" font-size="20">🔑</text>
+        <text x="130" y="135" text-anchor="middle" fill="#c9def7" font-size="11">Same key both ways</text>
+        <text x="130" y="155" text-anchor="middle" fill="#c9def7" font-size="10">DES · AES · 3DES</text>
+
+        <rect x="280" y="20" class="svg-box-dark" rx="10" width="220" height="170"/>
+        <text x="390" y="50" text-anchor="middle" class="svg-label-white">Asymmetric</text>
+        <rect x="305" y="70" class="svg-box-alt" rx="6" width="60" height="40"/>
+        <text x="335" y="94" text-anchor="middle" font-size="16">🔓Public</text>
+        <line x1="365" y1="90" x2="410" y2="90" class="svg-arrow" stroke="white"/>
+        <rect x="410" y="70" class="svg-box-alt" rx="6" width="60" height="40"/>
+        <text x="440" y="94" text-anchor="middle" font-size="16">🔒Priv</text>
+        <text x="390" y="135" text-anchor="middle" fill="#c9def7" font-size="11">Two different keys</text>
+        <text x="390" y="155" text-anchor="middle" fill="#c9def7" font-size="10">RSA · ECC</text>
+
+        <rect x="540" y="20" class="svg-box-dark" rx="10" width="220" height="170"/>
+        <text x="650" y="50" text-anchor="middle" class="svg-label-white">Hash Function</text>
+        <rect x="565" y="70" class="svg-box-alt" rx="6" width="180" height="40"/>
+        <text x="655" y="94" text-anchor="middle" font-size="12">Data → Fingerprint</text>
+        <text x="650" y="135" text-anchor="middle" fill="#c9def7" font-size="11">One-way, no key</text>
+        <text x="650" y="155" text-anchor="middle" fill="#c9def7" font-size="10">SHA-256 · MD5</text>
+      </svg>
+      <p class="caption">Fig 3.1 — The three families of cryptography, side by side.</p>
+    </div>
+
+    <h3 class="subhead" id="m3-2">3.2 Cryptographic Design Principles</h3>
+    <ul class="simple">
+      <li><strong>Confusion:</strong> Makes the relationship between the key and ciphertext as complex as possible (achieved through substitution).</li>
+      <li><strong>Diffusion:</strong> Spreads the influence of a single plaintext bit across many ciphertext bits (achieved through permutation/transposition).</li>
+      <li><strong>Kerckhoffs's Principle:</strong> A cryptosystem should remain secure even if everything about it is public, <em>except the key</em>. Security should never depend on hiding the algorithm.</li>
+      <li><strong>Avalanche Effect:</strong> A tiny change in input (even 1 bit) should cause a drastic, unpredictable change in output.</li>
+    </ul>
+    <div class="key-point">✅ Key takeaway: Good encryption never relies on "security through obscurity" — the algorithm can be public knowledge (like AES is); only the key must remain secret.</div>
+    <a class="back-top" href="#top">↑ Back to Table of Contents</a>
+  </section>
+
+  <!-- ============ MODULE 4 ============ -->
+  <section class="module" id="m4">
+    <div class="module-header">
+      <div class="module-number">4</div>
+      <h2>Digital Signatures & Encryption Algorithms (DES)</h2>
+    </div>
+
+    <h3 class="subhead" id="m4-1">4.1 How Digital Signatures Work</h3>
+    <p>A digital signature proves two things at once: (1) the message really came from the claimed sender, and (2) it wasn't altered in transit. It uses asymmetric cryptography in reverse of normal encryption.</p>
+    <ol class="simple">
+      <li>Sender creates a <strong>hash</strong> (fingerprint) of the message.</li>
+      <li>Sender <strong>encrypts that hash using their own private key</strong> — this encrypted hash is the "digital signature."</li>
+      <li>Sender sends the original message + the signature together.</li>
+      <li>Receiver decrypts the signature using the sender's <strong>public key</strong> to get the original hash.</li>
+      <li>Receiver independently hashes the received message and <strong>compares</strong> the two hashes.</li>
+      <li>If they match → message is authentic and untampered. If not → reject it.</li>
+    </ol>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 800 240" width="100%" style="max-width:800px;">
+        <text x="150" y="25" text-anchor="middle" class="svg-label">SENDER</text>
+        <rect x="20" y="40" class="svg-box" rx="8" width="140" height="45"/>
+        <text x="90" y="67" text-anchor="middle" class="svg-label" font-size="12">Message</text>
+        <line x1="90" y1="85" x2="90" y2="105" class="svg-arrow"/>
+        <rect x="20" y="105" class="svg-box-alt" rx="8" width="140" height="45"/>
+        <text x="90" y="132" text-anchor="middle" class="svg-label" font-size="12">Hash (SHA)</text>
+        <line x1="90" y1="150" x2="90" y2="170" class="svg-arrow"/>
+        <rect x="20" y="170" class="svg-box-dark" rx="8" width="140" height="45"/>
+        <text x="90" y="192" text-anchor="middle" class="svg-label-white" font-size="11">Encrypt w/ Sender</text>
+        <text x="90" y="207" text-anchor="middle" class="svg-label-white" font-size="11">Private Key 🔒</text>
+
+        <line x1="160" y1="192" x2="230" y2="192" class="svg-arrow"/>
+        <text x="195" y="182" text-anchor="middle" class="svg-sub" font-size="10">Signature</text>
+
+        <rect x="230" y="105" class="svg-box-dark" rx="8" width="150" height="45"/>
+        <text x="305" y="128" text-anchor="middle" class="svg-label-white" font-size="12">Message +</text>
+        <text x="305" y="144" text-anchor="middle" class="svg-label-white" font-size="12">Signature sent</text>
+
+        <line x1="380" y1="127" x2="440" y2="127" class="svg-arrow"/>
+
+        <text x="600" y="25" text-anchor="middle" class="svg-label">RECEIVER</text>
+        <rect x="440" y="40" class="svg-box-alt" rx="8" width="150" height="45"/>
+        <text x="515" y="67" text-anchor="middle" class="svg-label" font-size="12">Hash message again</text>
+
+        <rect x="440" y="105" class="svg-box-alt" rx="8" width="150" height="45"/>
+        <text x="515" y="127" text-anchor="middle" class="svg-label" font-size="12">Decrypt signature</text>
+        <text x="515" y="142" text-anchor="middle" class="svg-sub" font-size="10">using Sender Public Key 🔓</text>
+
+        <line x1="515" y1="85" x2="515" y2="105" class="svg-arrow"/>
+        <line x1="515" y1="150" x2="515" y2="170" class="svg-arrow"/>
+        <line x1="515" y1="90" x2="640" y2="170" class="svg-arrow"/>
+
+        <rect x="440" y="170" class="svg-box" rx="8" width="300" height="55"/>
+        <text x="590" y="195" text-anchor="middle" class="svg-label" font-size="12">Compare both hash values</text>
+        <text x="590" y="212" text-anchor="middle" class="svg-sub" font-size="10">Match = Authentic ✅ | No Match = Reject ❌</text>
+      </svg>
+      <p class="caption">Fig 4.1 — Digital signature creation and verification flow.</p>
+    </div>
+
+    <h3 class="subhead" id="m4-2">4.2 DES (Data Encryption Standard)</h3>
+    <p>DES is one of the earliest widely-used symmetric encryption algorithms, developed in the 1970s. It's important to study even today because it teaches the foundation of most modern block ciphers.</p>
+    <table class="info-table">
+      <tr><th>Property</th><th>Value</th></tr>
+      <tr><td>Block size</td><td>64 bits</td></tr>
+      <tr><td>Key size</td><td>56 bits (stored as 64 bits including 8 parity bits)</td></tr>
+      <tr><td>Structure</td><td>Feistel Network</td></tr>
+      <tr><td>Number of rounds</td><td>16</td></tr>
+    </table>
+    <p>DES uses a <strong>Feistel structure</strong>: each 64-bit block is split into two 32-bit halves (Left and Right). In every round, the Right half goes through a scrambling function using a "round key," and the result is XORed with the Left half — then the halves swap for the next round.</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 620 260" width="100%" style="max-width:560px;">
+        <text x="310" y="20" text-anchor="middle" class="svg-label">One DES Round (repeated 16×)</text>
+
+        <rect x="60" y="40" class="svg-box-alt" rx="6" width="120" height="35"/>
+        <text x="120" y="63" text-anchor="middle" class="svg-label" font-size="12">L(i-1)</text>
+        <rect x="420" y="40" class="svg-box-alt" rx="6" width="120" height="35"/>
+        <text x="480" y="63" text-anchor="middle" class="svg-label" font-size="12">R(i-1)</text>
+
+        <line x1="480" y1="75" x2="480" y2="105" class="svg-arrow"/>
+        <rect x="410" y="105" class="svg-box-dark" rx="6" width="140" height="40"/>
+        <text x="480" y="130" text-anchor="middle" class="svg-label-white" font-size="12">Function f + Key(i)</text>
+
+        <line x1="480" y1="145" x2="480" y2="175" class="svg-arrow"/>
+        <line x1="120" y1="75" x2="200" y2="175" class="svg-arrow"/>
+
+        <circle cx="250" cy="185" r="16" class="svg-box"/>
+        <text x="250" y="190" text-anchor="middle" class="svg-label" font-size="14">⊕</text>
+        <line x1="480" y1="175" x2="266" y2="185" class="svg-arrow"/>
+
+        <line x1="250" y1="201" x2="250" y2="225" class="svg-arrow"/>
+        <line x1="480" y1="75" x2="480" y2="225" class="svg-arrow" stroke-dasharray="4,3"/>
+
+        <rect x="60" y="225" class="svg-box-alt" rx="6" width="120" height="30"/>
+        <text x="120" y="245" text-anchor="middle" class="svg-label" font-size="11">R(i) = old L(i-1)</text>
+        <rect x="420" y="225" class="svg-box-alt" rx="6" width="120" height="30"/>
+        <text x="480" y="245" text-anchor="middle" class="svg-label" font-size="11">L(i) = R(i-1)</text>
+
+        <text x="185" y="243" text-anchor="middle" class="svg-sub" font-size="10">←swap</text>
+      </svg>
+      <p class="caption">Fig 4.2 — Simplified Feistel round used inside DES: the two halves swap, and the right half is scrambled with a round key before being XORed into the left half.</p>
+    </div>
+    <div class="warning-point">⚠️ Note: Because DES's key is only 56 bits, it is now considered outdated and insecure against modern computing power — this is exactly what Module 5 explains next.</div>
+    <a class="back-top" href="#top">↑ Back to Table of Contents</a>
+  </section>
+
+  <!-- ============ MODULE 5 ============ -->
+  <section class="module" id="m5">
+    <div class="module-header">
+      <div class="module-number">5</div>
+      <h2>Breaking DES & Introduction to Public-Key Algorithms</h2>
+    </div>
+
+    <h3 class="subhead" id="m5-1">5.1 Why DES Could Be Broken</h3>
+    <p>DES's 56-bit key means there are 2^56 (about 72 quadrillion) possible keys. That sounds huge, but modern computers — especially specialized hardware — can try enormous numbers of keys per second.</p>
+    <ul class="simple">
+      <li><strong>Brute-force attack:</strong> Simply try every possible key until the correct one decrypts the message properly. In 1998, a special machine called "Deep Crack" broke DES in just 56 hours.</li>
+      <li><strong>Result:</strong> DES was declared insecure for serious use.</li>
+      <li><strong>Fix #1 — Triple DES (3DES):</strong> Apply DES three times with different keys (Encrypt–Decrypt–Encrypt), effectively giving up to 168-bit key strength.</li>
+      <li><strong>Fix #2 — AES:</strong> A completely new algorithm (Advanced Encryption Standard) replaced DES entirely, with key sizes of 128, 192, or 256 bits.</li>
+    </ul>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 700 150" width="100%" style="max-width:700px;">
+        <rect x="20" y="45" class="svg-box" rx="8" width="150" height="55"/>
+        <text x="95" y="77" text-anchor="middle" class="svg-label" font-size="12">Try Key #1...#N</text>
+        <line x1="170" y1="72" x2="230" y2="72" class="svg-arrow"/>
+        <rect x="230" y="45" class="svg-box-alt" rx="8" width="150" height="55"/>
+        <text x="305" y="70" text-anchor="middle" class="svg-label" font-size="12">Attempt Decryption</text>
+        <text x="305" y="86" text-anchor="middle" class="svg-sub" font-size="10">of intercepted ciphertext</text>
+        <line x1="380" y1="72" x2="440" y2="72" class="svg-arrow"/>
+        <rect x="440" y="45" class="svg-box-dark" rx="8" width="240" height="55"/>
+        <text x="560" y="68" text-anchor="middle" class="svg-label-white" font-size="12">Readable output found?</text>
+        <text x="560" y="86" text-anchor="middle" fill="#c9def7" font-size="10">✅ Yes → Key Cracked | ❌ No → Try next key</text>
+      </svg>
+      <p class="caption">Fig 5.1 — Brute-force attack logic: cycling through the entire key space until decryption succeeds.</p>
+    </div>
+
+    <h3 class="subhead" id="m5-2">5.2 Introduction to Public-Key Cryptography</h3>
+    <p>Symmetric encryption has one big weakness: both parties need the <em>same secret key</em> — but how do you safely share that key in the first place, especially over the internet? Public-key (asymmetric) cryptography solves exactly this problem.</p>
+    <ul class="simple">
+      <li>Every user has a <strong>key pair</strong>: a Public Key (shared with everyone) and a Private Key (kept absolutely secret).</li>
+      <li>Whatever is encrypted with the Public Key can <em>only</em> be decrypted with the matching Private Key.</li>
+      <li>No need to secretly exchange a shared key in advance — the public key can be shouted from the rooftops without weakening security.</li>
+    </ul>
+    <div class="analogy"><strong>Simple analogy:</strong> Think of a padlock (public key) you leave hanging open for anyone to click shut on their box — but only you hold the matching key (private key) to unlock it. Anyone can lock a box for you; only you can open it.</div>
+    <a class="back-top" href="#top">↑ Back to Table of Contents</a>
+  </section>
+
+  <!-- ============ MODULE 6 ============ -->
+  <section class="module" id="m6">
+    <div class="module-header">
+      <div class="module-number">6</div>
+      <h2>RSA Algorithm & Public Key Infrastructure Basics</h2>
+    </div>
+
+    <h3 class="subhead" id="m6-1">6.1 The RSA Algorithm Step-by-Step</h3>
+    <p>RSA (named after inventors Rivest, Shamir, Adleman) is the most famous public-key algorithm, based on the mathematical difficulty of factoring very large numbers.</p>
+
+    <ol class="simple">
+      <li>Choose two large prime numbers, <strong>p</strong> and <strong>q</strong>.</li>
+      <li>Compute <strong>n = p × q</strong> (this becomes part of both keys).</li>
+      <li>Compute Euler's totient: <strong>φ(n) = (p−1) × (q−1)</strong>.</li>
+      <li>Choose a public exponent <strong>e</strong> such that 1 &lt; e &lt; φ(n) and e is coprime to φ(n).</li>
+      <li>Compute the private exponent <strong>d</strong> such that <strong>(d × e) mod φ(n) = 1</strong>.</li>
+      <li>Public Key = (e, n) — shared with everyone.</li>
+      <li>Private Key = (d, n) — kept secret.</li>
+    </ol>
+
+    <div class="formula">
+Encryption:  C = M<sup>e</sup> mod n<br>
+Decryption:  M = C<sup>d</sup> mod n
+    </div>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 720 320" width="100%" style="max-width:640px;">
+        <rect x="20" y="20" class="svg-box" rx="8" width="220" height="40"/>
+        <text x="130" y="45" text-anchor="middle" class="svg-label" font-size="12">Choose primes p, q</text>
+        <line x1="130" y1="60" x2="130" y2="85" class="svg-arrow"/>
+
+        <rect x="20" y="85" class="svg-box" rx="8" width="220" height="40"/>
+        <text x="130" y="110" text-anchor="middle" class="svg-label" font-size="12">n = p × q</text>
+        <line x1="130" y1="125" x2="130" y2="150" class="svg-arrow"/>
+
+        <rect x="20" y="150" class="svg-box" rx="8" width="220" height="40"/>
+        <text x="130" y="175" text-anchor="middle" class="svg-label" font-size="11">φ(n) = (p-1)(q-1)</text>
+        <line x1="130" y1="190" x2="130" y2="215" class="svg-arrow"/>
+
+        <rect x="20" y="215" class="svg-box" rx="8" width="220" height="40"/>
+        <text x="130" y="240" text-anchor="middle" class="svg-label" font-size="12">Choose public e</text>
+        <line x1="130" y1="255" x2="130" y2="280" class="svg-arrow"/>
+
+        <rect x="20" y="280" class="svg-box" rx="8" width="220" height="30"/>
+        <text x="130" y="300" text-anchor="middle" class="svg-label" font-size="11">Compute private d</text>
+
+        <line x1="240" y1="235" x2="300" y2="120" class="svg-arrow"/>
+        <line x1="240" y1="295" x2="300" y2="220" class="svg-arrow"/>
+
+        <rect x="300" y="90" class="svg-box-dark" rx="8" width="180" height="55"/>
+        <text x="390" y="115" text-anchor="middle" class="svg-label-white" font-size="12">Public Key</text>
+        <text x="390" y="132" text-anchor="middle" fill="#c9def7" font-size="11">(e, n) — shared</text>
+
+        <rect x="300" y="190" class="svg-box-dark" rx="8" width="180" height="55"/>
+        <text x="390" y="215" text-anchor="middle" class="svg-label-white" font-size="12">Private Key</text>
+        <text x="390" y="232" text-anchor="middle" fill="#c9def7" font-size="11">(d, n) — secret</text>
+
+        <line x1="480" y1="117" x2="540" y2="117" class="svg-arrow"/>
+        <rect x="540" y="90" class="svg-box-alt" rx="8" width="160" height="55"/>
+        <text x="620" y="112" text-anchor="middle" class="svg-label" font-size="11">Encrypt:</text>
+        <text x="620" y="130" text-anchor="middle" class="svg-label" font-size="11">C = M^e mod n</text>
+
+        <line x1="480" y1="217" x2="540" y2="217" class="svg-arrow"/>
+        <rect x="540" y="190" class="svg-box-alt" rx="8" width="160" height="55"/>
+        <text x="620" y="212" text-anchor="middle" class="svg-label" font-size="11">Decrypt:</text>
+        <text x="620" y="230" text-anchor="middle" class="svg-label" font-size="11">M = C^d mod n</text>
+      </svg>
+      <p class="caption">Fig 6.1 — RSA key generation and usage flow.</p>
+    </div>
+
+    <div class="key-point">✅ Why RSA is secure: while multiplying two large primes (p × q) is easy, factoring the resulting huge number n back into p and q is computationally very hard — this asymmetry is the entire foundation of RSA's security.</div>
+
+    <h3 class="subhead" id="m6-2">6.2 Public Key Infrastructure (PKI) Basics</h3>
+    <p>Public keys solve secure communication — but how do you know a public key really belongs to the person it claims to? PKI answers this using digital certificates and trusted authorities.</p>
+    <ul class="simple">
+      <li><strong>Certificate Authority (CA):</strong> A trusted organization that verifies identities and issues digital certificates (e.g., DigiCert, Let's Encrypt).</li>
+      <li><strong>Digital Certificate:</strong> A document binding a public key to an identity (person, website, organization), digitally signed by a CA.</li>
+      <li><strong>Registration Authority (RA):</strong> Verifies applicant identity before the CA issues a certificate.</li>
+      <li><strong>Certificate Revocation List (CRL):</strong> A list of certificates that are no longer valid/trusted.</li>
+    </ul>
+    <div class="analogy"><strong>Simple analogy:</strong> A digital certificate is like a passport — issued by a trusted government (CA), proving your identity is verified, so others can trust it without checking themselves.</div>
+    <a class="back-top" href="#top">↑ Back to Table of Contents</a>
+  </section>
+
+  <!-- ============ MODULE 7 ============ -->
+  <section class="module" id="m7">
+    <div class="module-header">
+      <div class="module-number">7</div>
+      <h2>Pretty Good Privacy (PGP) Architecture</h2>
+    </div>
+    <p>PGP is a real-world email/data encryption system that combines <strong>almost everything covered so far</strong> — symmetric encryption, asymmetric encryption, hashing, and digital signatures — into one practical package.</p>
+
+    <ol class="simple">
+      <li><strong>Authentication (Digital Signature):</strong> Message is hashed, and the hash is encrypted with the sender's private key.</li>
+      <li><strong>Confidentiality:</strong> A random one-time <strong>session key</strong> is generated to encrypt the actual message (fast, symmetric encryption — usually via a cipher like AES/IDEA).</li>
+      <li><strong>Session key protection:</strong> That session key is then encrypted using the <em>receiver's public key</em>, so only the receiver can recover it.</li>
+      <li><strong>Compression:</strong> The message is compressed before encryption to save space and slightly strengthen security.</li>
+      <li><strong>Radix-64 Encoding:</strong> Converts the final binary output into plain ASCII text so it travels safely through email systems.</li>
+    </ol>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 780 300" width="100%" style="max-width:780px;">
+        <rect x="20" y="20" class="svg-box" rx="8" width="140" height="45"/>
+        <text x="90" y="47" text-anchor="middle" class="svg-label" font-size="12">Message</text>
+
+        <line x1="90" y1="65" x2="90" y2="90" class="svg-arrow"/>
+        <rect x="20" y="90" class="svg-box-alt" rx="8" width="140" height="45"/>
+        <text x="90" y="112" text-anchor="middle" class="svg-label" font-size="11">Hash + Sign</text>
+        <text x="90" y="127" text-anchor="middle" class="svg-sub" font-size="9">(sender private key)</text>
+
+        <line x1="90" y1="135" x2="90" y2="160" class="svg-arrow"/>
+        <rect x="20" y="160" class="svg-box-alt" rx="8" width="140" height="40"/>
+        <text x="90" y="184" text-anchor="middle" class="svg-label" font-size="12">Compress</text>
+
+        <line x1="160" y1="180" x2="230" y2="180" class="svg-arrow"/>
+
+        <rect x="230" y="130" class="svg-box-dark" rx="8" width="190" height="100"/>
+        <text x="325" y="155" text-anchor="middle" class="svg-label-white" font-size="12">Encrypt message</text>
+        <text x="325" y="172" text-anchor="middle" class="svg-label-white" font-size="12">using Session Key</text>
+        <text x="325" y="192" text-anchor="middle" fill="#c9def7" font-size="10">(random, symmetric —</text>
+        <text x="325" y="207" text-anchor="middle" fill="#c9def7" font-size="10">e.g., AES)</text>
+
+        <rect x="230" y="30" class="svg-box-alt" rx="8" width="190" height="50"/>
+        <text x="325" y="52" text-anchor="middle" class="svg-label" font-size="11">Generate random</text>
+        <text x="325" y="68" text-anchor="middle" class="svg-label" font-size="11">Session Key</text>
+        <line x1="325" y1="80" x2="325" y2="130" class="svg-arrow"/>
+
+        <line x1="325" y1="55" x2="470" y2="55" class="svg-arrow"/>
+        <rect x="470" y="30" class="svg-box-alt" rx="8" width="220" height="50"/>
+        <text x="580" y="50" text-anchor="middle" class="svg-label" font-size="11">Encrypt Session Key using</text>
+        <text x="580" y="66" text-anchor="middle" class="svg-label" font-size="11">Receiver's Public Key 🔓</text>
+
+        <line x1="420" y1="180" x2="480" y2="180" class="svg-arrow"/>
+        <line x1="580" y1="80" x2="580" y2="160" class="svg-arrow"/>
+
+        <rect x="480" y="160" class="svg-box-dark" rx="8" width="220" height="70"/>
+        <text x="590" y="185" text-anchor="middle" class="svg-label-white" font-size="12">Combine: Encrypted Msg</text>
+        <text x="590" y="202" text-anchor="middle" class="svg-label-white" font-size="12">+ Encrypted Session Key</text>
+        <text x="590" y="218" text-anchor="middle" fill="#c9def7" font-size="10">→ Radix-64 Encode → Send</text>
+
+        <line x1="590" y1="230" x2="590" y2="255" class="svg-arrow"/>
+        <text x="590" y="270" text-anchor="middle" class="svg-label" font-size="12">📧 Transmitted to Receiver</text>
+      </svg>
+      <p class="caption">Fig 7.1 — Full PGP sender-side architecture: signing, session key generation, encryption, and encoding.</p>
+    </div>
+    <p>On the receiving side, the process runs in reverse: the receiver's private key decrypts the session key → the session key decrypts the message → the message is decompressed → the signature is verified using the sender's public key.</p>
+    <a class="back-top" href="#top">↑ Back to Table of Contents</a>
+  </section>
+
+  <!-- ============ MODULE 8 ============ -->
+  <section class="module" id="m8">
+    <div class="module-header">
+      <div class="module-number">8</div>
+      <h2>Key Management & Diffie-Hellman Key Exchange</h2>
+    </div>
+
+    <h3 class="subhead" id="m8-1">8.1 Key Management Lifecycle</h3>
+    <p>Even the strongest algorithm is useless if keys are handled carelessly. Key management covers the entire life of a cryptographic key:</p>
+    <ul class="simple">
+      <li><strong>Generation:</strong> Creating strong, random, unpredictable keys.</li>
+      <li><strong>Distribution:</strong> Safely delivering keys to the right parties.</li>
+      <li><strong>Storage:</strong> Keeping keys protected (e.g., in Hardware Security Modules).</li>
+      <li><strong>Rotation:</strong> Periodically replacing keys to limit damage if one is compromised.</li>
+      <li><strong>Revocation:</strong> Immediately invalidating a key if it's leaked or an employee leaves.</li>
+      <li><strong>Destruction:</strong> Securely deleting keys that are no longer needed.</li>
+    </ul>
+
+    <h3 class="subhead" id="m8-2">8.2 Diffie-Hellman Key Exchange</h3>
+    <p>Diffie-Hellman (DH) was the very first public-key idea (1976). It lets two people agree on a shared secret key over an insecure channel — <strong>without ever transmitting the key itself.</strong></p>
+    <ol class="simple">
+      <li>Alice and Bob publicly agree on two numbers: a prime <strong>p</strong> and a base <strong>g</strong>.</li>
+      <li>Alice picks a secret number <strong>a</strong>, computes <strong>A = g<sup>a</sup> mod p</strong>, and sends A to Bob.</li>
+      <li>Bob picks a secret number <strong>b</strong>, computes <strong>B = g<sup>b</sup> mod p</strong>, and sends B to Alice.</li>
+      <li>Alice computes the shared secret: <strong>B<sup>a</sup> mod p</strong>.</li>
+      <li>Bob computes the shared secret: <strong>A<sup>b</sup> mod p</strong>.</li>
+      <li>Both arrive at the exact same number — the shared secret key — even though it was never sent directly!</li>
+    </ol>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 700 260" width="100%" style="max-width:640px;">
+        <text x="130" y="25" text-anchor="middle" class="svg-label">ALICE</text>
+        <text x="570" y="25" text-anchor="middle" class="svg-label">BOB</text>
+        <text x="350" y="25" text-anchor="middle" class="svg-sub" font-size="11">Public: p, g</text>
+
+        <rect x="40" y="45" class="svg-box" rx="8" width="180" height="40"/>
+        <text x="130" y="70" text-anchor="middle" class="svg-label" font-size="12">Picks secret a</text>
+
+        <rect x="480" y="45" class="svg-box" rx="8" width="180" height="40"/>
+        <text x="570" y="70" text-anchor="middle" class="svg-label" font-size="12">Picks secret b</text>
+
+        <line x1="130" y1="85" x2="130" y2="110" class="svg-arrow"/>
+        <rect x="40" y="110" class="svg-box-alt" rx="8" width="180" height="40"/>
+        <text x="130" y="135" text-anchor="middle" class="svg-label" font-size="12">A = g^a mod p</text>
+
+        <line x1="570" y1="85" x2="570" y2="110" class="svg-arrow"/>
+        <rect x="480" y="110" class="svg-box-alt" rx="8" width="180" height="40"/>
+        <text x="570" y="135" text-anchor="middle" class="svg-label" font-size="12">B = g^b mod p</text>
+
+        <line x1="220" y1="130" x2="480" y2="130" class="svg-arrow"/>
+        <text x="350" y="122" text-anchor="middle" class="svg-sub" font-size="10">sends A →</text>
+        <line x1="480" y1="150" x2="220" y2="150" class="svg-arrow"/>
+        <text x="350" y="163" text-anchor="middle" class="svg-sub" font-size="10">← sends B</text>
+
+        <line x1="130" y1="150" x2="130" y2="180" class="svg-arrow"/>
+        <rect x="40" y="180" class="svg-box-dark" rx="8" width="180" height="45"/>
+        <text x="130" y="200" text-anchor="middle" class="svg-label-white" font-size="11">Compute: B^a mod p</text>
+        <text x="130" y="216" text-anchor="middle" fill="#c9def7" font-size="10">= Shared Secret</text>
+
+        <line x1="570" y1="150" x2="570" y2="180" class="svg-arrow"/>
+        <rect x="480" y="180" class="svg-box-dark" rx="8" width="180" height="45"/>
+        <text x="570" y="200" text-anchor="middle" class="svg-label-white" font-size="11">Compute: A^b mod p</text>
+        <text x="570" y="216" text-anchor="middle" fill="#c9def7" font-size="10">= Shared Secret</text>
+
+        <line x1="220" y1="202" x2="480" y2="202" stroke="var(--green)" stroke-width="2" stroke-dasharray="5,4"/>
+        <text x="350" y="245" text-anchor="middle" fill="#0a7d38" font-size="12" font-weight="700">✅ Both arrive at the SAME shared secret key</text>
+      </svg>
+      <p class="caption">Fig 8.1 — Diffie-Hellman key exchange: a shared secret is agreed upon without ever being transmitted.</p>
+    </div>
+    <div class="warning-point">⚠️ Limitation: Basic Diffie-Hellman doesn't verify identity, so it's vulnerable to Man-in-the-Middle attacks unless combined with authentication (e.g., digital signatures/certificates).</div>
+    <a class="back-top" href="#top">↑ Back to Table of Contents</a>
+  </section>
+
+  <!-- ============ MODULE 9 ============ -->
+  <section class="module" id="m9">
+    <div class="module-header">
+      <div class="module-number">9</div>
+      <h2>Needham-Schroeder Protocol & PKI Standards</h2>
+    </div>
+
+    <h3 class="subhead" id="m9-1">9.1 The Needham-Schroeder Protocol</h3>
+    <p>This protocol (1978) solves a key problem: how can two users (Alice and Bob) securely obtain a shared session key with the help of a mutually trusted server (like a Key Distribution Center, or KDC) — while also being sure they're really talking to each other?</p>
+    <ol class="simple">
+      <li><strong>Alice → KDC:</strong> "I'm Alice, I want to talk to Bob" (includes a random nonce N1).</li>
+      <li><strong>KDC → Alice:</strong> Sends back a session key, encrypted for Alice, plus a copy of the session key + Alice's identity encrypted specifically for Bob (called a "ticket").</li>
+      <li><strong>Alice → Bob:</strong> Forwards the ticket to Bob.</li>
+      <li><strong>Bob → Alice:</strong> Decrypts the ticket, gets the session key, and sends Alice a new nonce (N2) encrypted with the session key to prove he has it.</li>
+      <li><strong>Alice → Bob:</strong> Performs a small operation on N2 (e.g., N2−1) and sends it back encrypted with the session key, proving she also holds the same key.</li>
+    </ol>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 700 320" width="100%" style="max-width:640px;">
+        <text x="80" y="25" text-anchor="middle" class="svg-label">Alice</text>
+        <text x="350" y="25" text-anchor="middle" class="svg-label">KDC (Trusted Server)</text>
+        <text x="620" y="25" text-anchor="middle" class="svg-label">Bob</text>
+
+        <line x1="80" y1="35" x2="80" y2="300" stroke="#c9d8e8" stroke-width="2"/>
+        <line x1="350" y1="35" x2="350" y2="300" stroke="#c9d8e8" stroke-width="2"/>
+        <line x1="620" y1="35" x2="620" y2="300" stroke="#c9d8e8" stroke-width="2"/>
+
+        <line x1="80" y1="60" x2="350" y2="60" class="svg-arrow"/>
+        <text x="215" y="52" text-anchor="middle" class="svg-sub" font-size="10">1. "I'm Alice, want Bob" + N1</text>
+
+        <line x1="350" y1="105" x2="80" y2="105" class="svg-arrow"/>
+        <text x="215" y="97" text-anchor="middle" class="svg-sub" font-size="10">2. Session Key + Ticket-for-Bob</text>
+
+        <line x1="80" y1="150" x2="620" y2="150" class="svg-arrow"/>
+        <text x="350" y="142" text-anchor="middle" class="svg-sub" font-size="10">3. Alice forwards Ticket to Bob</text>
+
+        <line x1="620" y1="195" x2="80" y2="195" class="svg-arrow"/>
+        <text x="350" y="187" text-anchor="middle" class="svg-sub" font-size="10">4. Bob → Alice: N2 (encrypted w/ session key)</text>
+
+        <line x1="80" y1="240" x2="620" y2="240" class="svg-arrow"/>
+        <text x="350" y="232" text-anchor="middle" class="svg-sub" font-size="10">5. Alice → Bob: N2−1 (proves she has the key)</text>
+
+        <rect x="230" y="260" class="svg-box-alt" rx="8" width="240" height="45"/>
+        <text x="350" y="285" text-anchor="middle" class="svg-label" font-size="11">✅ Both now share a verified session key</text>
+      </svg>
+      <p class="caption">Fig 9.1 — Needham-Schroeder protocol message sequence between Alice, Bob, and the trusted KDC.</p>
+    </div>
+    <div class="warning-point">⚠️ Known weakness: The original protocol is vulnerable to a "replay attack" if an old session key is compromised. This flaw led to improved versions like Kerberos, which adds timestamps to prevent replay.</div>
+
+    <h3 class="subhead" id="m9-2">9.2 PKI Standards (X.509 & Beyond)</h3>
+    <p>To make sure digital certificates work consistently across all systems and vendors worldwide, standard formats and rules were created:</p>
+    <ul class="simple">
+      <li><strong>X.509:</strong> The most widely used standard defining the structure of a digital certificate (issuer, subject, public key, validity period, digital signature of the CA, etc.). This is what powers HTTPS on every secure website.</li>
+      <li><strong>PKCS (Public Key Cryptography Standards):</strong> A set of standards by RSA Labs defining how keys, certificates, and encrypted messages should be formatted (e.g., PKCS#1 for RSA, PKCS#12 for storing certificates + private keys).</li>
+      <li><strong>Certificate Chain / Trust Hierarchy:</strong> A Root CA signs Intermediate CAs, which sign end-user certificates — creating a "chain of trust" your browser checks automatically.</li>
+    </ul>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 620 220" width="100%" style="max-width:500px;">
+        <rect x="220" y="20" class="svg-box-dark" rx="8" width="180" height="45"/>
+        <text x="310" y="47" text-anchor="middle" class="svg-label-white" font-size="12">Root CA</text>
+
+        <line x1="270" y1="65" x2="150" y2="105" class="svg-arrow"/>
+        <line x1="350" y1="65" x2="470" y2="105" class="svg-arrow"/>
+
+        <rect x="70" y="105" class="svg-box-alt" rx="8" width="160" height="45"/>
+        <text x="150" y="132" text-anchor="middle" class="svg-label" font-size="12">Intermediate CA</text>
+
+        <rect x="390" y="105" class="svg-box-alt" rx="8" width="160" height="45"/>
+        <text x="470" y="132" text-anchor="middle" class="svg-label" font-size="12">Intermediate CA</text>
+
+        <line x1="150" y1="150" x2="150" y2="180" class="svg-arrow"/>
+        <line x1="470" y1="150" x2="470" y2="180" class="svg-arrow"/>
+
+        <rect x="70" y="180" class="svg-box" rx="8" width="160" height="35"/>
+        <text x="150" y="202" text-anchor="middle" class="svg-label" font-size="11">Website Certificate</text>
+
+        <rect x="390" y="180" class="svg-box" rx="8" width="160" height="35"/>
+        <text x="470" y="202" text-anchor="middle" class="svg-label" font-size="11">User Certificate</text>
+      </svg>
+      <p class="caption">Fig 9.2 — PKI trust hierarchy (Chain of Trust) as standardized by X.509.</p>
+    </div>
+    <div class="key-point">✅ Key takeaway: Every time you see a padlock 🔒 in your browser's address bar, it's this exact chain of trust — X.509 certificates verified back to a trusted Root CA — working silently in the background.</div>
+    <a class="back-top" href="#top">↑ Back to Table of Contents</a>
+  </section>
+
+</div>
+
+<footer>
+  <p><strong>Cryptography & Information Security Fundamentals</strong> — Complete Course Reference Module</p>
+  <p>Covers all 9 topics with self-contained explanations and diagrams — no external material required for this module.</p>
+</footer>
+
+</body>
+</html>
